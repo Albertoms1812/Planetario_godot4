@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://coychocau34vd"]
+
+[ext_resource type="Script" uid="uid://cnru5ilqbqlui" path="res://planeta.gd" id="1_u18kc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7onl"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_u18kc"]
+material = SubResource("StandardMaterial3D_r7onl")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lyjbk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8xq8f"]
+
+[node name="Planeta" type="Node3D"]
+
+[node name="planeta" type="MeshInstance3D" parent="."]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+mesh = SubResource("SphereMesh_u18kc")
+surface_material_override/0 = SubResource("StandardMaterial3D_lyjbk")
+script = ExtResource("1_u18kc")
+
+[node name="Area3D planeta" type="Area3D" parent="planeta"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="planeta/Area3D planeta"]
+shape = SubResource("SphereShape3D_8xq8f")

@@ -1,0 +1,133 @@
+[gd_scene load_steps=11 format=3 uid="uid://bkko5n01n8gst"]
+
+[ext_resource type="Script" uid="uid://sq77gtb1f4kc" path="res://camera_3d.gd" id="1_jdg2m"]
+[ext_resource type="PackedScene" uid="uid://coychocau34vd" path="res://planeta.tscn" id="2_0or06"]
+[ext_resource type="PackedScene" uid="uid://cgyymlxufd104" path="res://sol.tscn" id="2_r0811"]
+[ext_resource type="Texture2D" uid="uid://b3gdjmag7iiyb" path="res://Texturas/8k_stars.jpg" id="5_afc6g"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_hcujj"]
+panorama = ExtResource("5_afc6g")
+
+[sub_resource type="Sky" id="Sky_hcujj"]
+sky_material = SubResource("PanoramaSkyMaterial_hcujj")
+
+[sub_resource type="Environment" id="Environment_rftnj"]
+background_mode = 2
+background_energy_multiplier = 2.0
+sky = SubResource("Sky_hcujj")
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 1.0
+glow_bloom = 0.8
+glow_hdr_threshold = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afc6g"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_iupgd"]
+material = SubResource("StandardMaterial3D_afc6g")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_afc6g"]
+
+[node name="Escena_Principal" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.1736482, 0, -0.1736482, 0.9848078, 0, 13, 111)
+script = ExtResource("1_jdg2m")
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.4703484e-08, -1, 0, 1, -4.4703484e-08, 0, -0.267519, -0.64243317)
+collide_with_areas = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_rftnj")
+
+[node name="Sol" parent="." instance=ExtResource("2_r0811")]
+transform = Transform3D(55, 0, 0, 0, 55, 0, 0, 0, 55, 0, 0, 0)
+
+[node name="Contenedor de planetas" type="Node3D" parent="."]
+
+[node name="Planeta" parent="Contenedor de planetas" instance=ExtResource("2_0or06")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 35.50361)
+
+[node name="Planeta2" parent="Contenedor de planetas" instance=ExtResource("2_0or06")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 47.752842)
+
+[node name="Planeta3" parent="Contenedor de planetas" instance=ExtResource("2_0or06")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 63.376846)
+
+[node name="Planeta4" parent="Contenedor de planetas" instance=ExtResource("2_0or06")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 80.06797)
+
+[node name="Planeta5" parent="Contenedor de planetas" instance=ExtResource("2_0or06")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 96.22765)
+
+[node name="Interfaz_grafica" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="Interfaz_grafica"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Interfaz_grafica/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Info planeta" type="Label" parent="Interfaz_grafica/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="BotonesCreacion" type="HBoxContainer" parent="Interfaz_grafica/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="Crear_planeta" type="Button" parent="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion"]
+layout_mode = 2
+text = "Crea planeta"
+
+[node name="Crear_asteroide" type="Button" parent="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion"]
+layout_mode = 2
+text = "Crear asteroide"
+
+[node name="Eliminar_planeta" type="Button" parent="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion"]
+layout_mode = 2
+text = "Eliminar planeta"
+
+[node name="Eliminar_asteroide" type="Button" parent="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion"]
+layout_mode = 2
+text = "Eliminar asteroide"
+
+[node name="Cambiar_textura" type="Button" parent="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion"]
+layout_mode = 2
+text = "Cambiar textura planeta"
+
+[node name="Plano" type="MeshInstance3D" parent="."]
+transform = Transform3D(1000, 0, 0, 0, 0.01, 0, 0, 0, 1000, 0, 0, 0)
+mesh = SubResource("PlaneMesh_iupgd")
+
+[node name="StaticBody3D Plano" type="StaticBody3D" parent="Plano"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plano/StaticBody3D Plano"]
+shape = SubResource("BoxShape3D_afc6g")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.004537881, 0, -0.9999897, 0, 1, 0, 0.9999897, 0, 0.004537881, 0, 0, 0)
+light_energy = 0.04
+
+[node name="DirectionalLight3D1" type="DirectionalLight3D" parent="."]
+light_energy = 0.04
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9998359, 0, 0.018115634, 0, 1, 0, -0.018115634, 0, -0.9998359, 0, 0, 0)
+light_energy = 0.04
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.006527528, 0, 0.9999787, 0, 1, 0, -0.9999787, 0, -0.006527528, 0, 0, 0)
+light_energy = 0.04
+
+[connection signal="pressed" from="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion/Crear_planeta" to="Camera3D" method="_on_crear_planeta_pressed"]
+[connection signal="pressed" from="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion/Crear_asteroide" to="Camera3D" method="_on_crear_asteroide_pressed"]
+[connection signal="pressed" from="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion/Eliminar_planeta" to="Camera3D" method="_on_eliminar_seleccionado_pressed"]
+[connection signal="pressed" from="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion/Eliminar_asteroide" to="Camera3D" method="_on_eliminar_asteroide_pressed"]
+[connection signal="pressed" from="Interfaz_grafica/Control/VBoxContainer/BotonesCreacion/Cambiar_textura" to="Camera3D" method="_on_cambiar_textura_pressed"]

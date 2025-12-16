@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3 uid="uid://cnyfwr0hntjcd"]
+
+[ext_resource type="Script" uid="uid://b0mxp1252rae6" path="res://asteroide.gd" id="1_dvfjc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_dvfjc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjp13"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_dvfjc"]
+material = SubResource("StandardMaterial3D_kjp13")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dvfjc"]
+albedo_color = Color(0.20784314, 0.21568628, 0.20784314, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dvfjc"]
+
+[node name="Asteroide" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_dvfjc")
+script = ExtResource("1_dvfjc")
+
+[node name="Asteroide" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("SphereMesh_dvfjc")
+surface_material_override/0 = SubResource("StandardMaterial3D_dvfjc")
+
+[node name="Area3D" type="Area3D" parent="Asteroide"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Asteroide/Area3D"]
+shape = SubResource("SphereShape3D_dvfjc")
