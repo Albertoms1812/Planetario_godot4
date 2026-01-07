@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv4ilvqxxwctn"
-path.s3tc="res://.godot/imported/8k_saturn.jpg-90f66ab791322d79947f178cab5f0d55.s3tc.ctex"
+uid="uid://dh6ty0twaql7q"
+path.s3tc="res://.godot/imported/2k_mercury.jpg-386057b3cfb347c450955d3974cdb58f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Texturas/8k_saturn.jpg"
-dest_files=["res://.godot/imported/8k_saturn.jpg-90f66ab791322d79947f178cab5f0d55.s3tc.ctex"]
+source_file="res://Texturas/2k_mercury.jpg"
+dest_files=["res://.godot/imported/2k_mercury.jpg-386057b3cfb347c450955d3974cdb58f.s3tc.ctex"]
 
 [params]
 

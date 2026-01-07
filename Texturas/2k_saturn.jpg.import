@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxg8ioy3m4bhf"
-path="res://.godot/imported/2k_moon.jpg-a72eac448eb2d5975617591165a23d76.ctex"
+uid="uid://c8d1u6vqpnxf0"
+path="res://.godot/imported/2k_saturn.jpg-cd7e87ed0615fbb564e9880a735a9a53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Texturas/2k_moon.jpg"
-dest_files=["res://.godot/imported/2k_moon.jpg-a72eac448eb2d5975617591165a23d76.ctex"]
+source_file="res://Texturas/2k_saturn.jpg"
+dest_files=["res://.godot/imported/2k_saturn.jpg-cd7e87ed0615fbb564e9880a735a9a53.ctex"]
 
 [params]
 

@@ -1,0 +1,81 @@
+[gd_scene load_steps=14 format=3 uid="uid://bmtkhlda2qqfc"]
+
+[ext_resource type="Script" uid="uid://cbwvn4nogjhb0" path="res://explosion_planeta.gd" id="1_5f1u2"]
+[ext_resource type="AudioStream" uid="uid://e5sq8hepo7uk" path="res://sonido/explosion.mp3" id="2_em4d3"]
+
+[sub_resource type="Curve" id="Curve_em4d3"]
+_limits = [0.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 200), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_tql8a"]
+curve = SubResource("Curve_em4d3")
+
+[sub_resource type="Gradient" id="Gradient_em4d3"]
+colors = PackedColorArray(1, 1, 0, 1, 0.93333334, 0.14901961, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tql8a"]
+gradient = SubResource("Gradient_em4d3")
+
+[sub_resource type="Curve" id="Curve_hrsrs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_wx4x4"]
+curve = SubResource("Curve_hrsrs")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dqh1u"]
+direction = Vector3(1, 1, 0)
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_wx4x4")
+color_ramp = SubResource("GradientTexture1D_tql8a")
+anim_speed_curve = SubResource("CurveTexture_tql8a")
+collision_use_scale = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a18ys"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ainy2"]
+next_pass = SubResource("ParticleProcessMaterial_a18ys")
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.27450982, 0, 1)
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv2_scale = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_terf0"]
+material = SubResource("StandardMaterial3D_ainy2")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5f1u2"]
+
+[node name="explosion" type="Node3D"]
+script = ExtResource("1_5f1u2")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="."]
+amount = 15
+sub_emitter = NodePath(".")
+lifetime = 3.5
+speed_scale = 0.4
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_dqh1u")
+draw_pass_1 = SubResource("SphereMesh_terf0")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_em4d3")
+volume_db = 6.0
+unit_size = 25.0
+max_db = 6.0
+autoplay = true
+emission_angle_enabled = true
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_5f1u2")

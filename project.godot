@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Practica 6"
+config/name="Practica 6 (Copy)"
 run/main_scene="uid://bkko5n01n8gst"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"

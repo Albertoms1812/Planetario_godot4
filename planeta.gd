@@ -1,108 +1,132 @@
-# planet.gd
-extends MeshInstance3D
+extends StaticBody3D
 
-@export var orbital_radius: float = randf_range(0.01, 0.15)
-@export var orbital_speed: float = randf_range(0.01, 0.15)
-@export var rotation_speed: float = randf_range(0.5, 3)
-@export var sun_position: Vector3 = Vector3.ZERO
-@export var min_scale: float = 0.3
-@export var max_scale: float = 5.0
+@export var radio_orbital: float = randf_range(0.01, 0.15)
+@export var velocidad_orbital: float = randf_range(0.01, 0.15)
+@export var velocidad_rotacion: float = randf_range(0.5, 3)
+@export var posicion_sol: Vector3 = Vector3.ZERO
+@export var escala_minima: float = 0.8
+@export var escala_maxima: float = 4
+@export var posibilidad_luna: float = 0.5
 
-var current_orbital_angle: float = 0.0
+var angulo_orbital_actual: float = 0.0
 
-const PLANET_TEXTURES := [
+const LUNA_SCENE = preload("res://luna.tscn")
+const GRAN_EXPLOSION = preload("res://explosion_planeta.tscn")
+const TEXTURAS_PLANETA := [
 	"res://Texturas/2k_earth_daymap.jpg",
 	"res://Texturas/2k_neptune.jpg",
 	"res://Texturas/2k_uranus.jpg",
-	"res://Texturas/4k_venus_atmosphere.jpg",
-	"res://Texturas/8k_jupiter.jpg",
-	"res://Texturas/8k_mars.jpg",
-	"res://Texturas/8k_mercury.jpg",
-	"res://Texturas/8k_saturn.jpg",
+	"res://Texturas/2k_venus_surface.jpg",
+	"res://Texturas/2k_jupiter.jpg",
+	"res://Texturas/2k_mars.jpg",
+	"res://Texturas/2k_mercury.jpg",
+	"res://Texturas/2k_saturn.jpg",
 ]
 
 func _ready():
 	add_to_group("planeta")
 	
-	_set_random_size()
-	_duplicate_material()
-	_set_random_texture()
+	_tamaño_aleatorio()
+	_duplicar_material()
+	_texturas_aleatorias()
 	
-	# Calcular el ángulo inicial basado en la posición actual
-	var offset = global_position - sun_position
-	current_orbital_angle = atan2(offset.z, offset.x)
-	orbital_radius = offset.length()
+	var desfase = global_position - posicion_sol
+	angulo_orbital_actual = atan2(desfase.z, desfase.x)
+	radio_orbital = desfase.length()
 	
-	# Asegurarse de que el CollisionShape3D tenga una forma
-	var area = $Area3D
-	if area:
-		var collision = area.get_node("CollisionShape3D")
-		if collision and collision.shape == null:
-			collision.shape = SphereShape3D.new()
-			collision.shape.radius = 1.0
+	if randf() < posibilidad_luna:
+		_generar_lunas()
+	
+	var area_nodo = $Area3D
+	if area_nodo:
+		area_nodo.area_entered.connect(_on_planet_area_entered) 
+		
 
-func _set_random_size():
-	# Escala uniforme aleatoria entre min_scale y max_scale
-	var s = randf_range(min_scale, max_scale)
-	scale = Vector3.ONE * s
+func _on_planet_area_entered(otra_area: Area3D):
+	var otro_planeta = otra_area.get_parent() 
 	
-func _duplicate_material():
-	var existing = get_active_material(0)
-	var new_mat: StandardMaterial3D
+	if otro_planeta.is_in_group("planeta") and otro_planeta != self:
+		_crear_gran_explosion()
+		otro_planeta.queue_free()
+		queue_free()
+
+func _crear_gran_explosion():
+	var exp_instancia = GRAN_EXPLOSION.instantiate()
 	
-	if existing is StandardMaterial3D:
-		# Duplicar el material existente
-		new_mat = existing.duplicate()
+	get_tree().root.add_child(exp_instancia)
+	exp_instancia.global_position = global_position
+	
+	exp_instancia.scale = Vector3.ONE * 15.0 
+	
+	if exp_instancia.has_node("OmniLight3D"):
+		var luz = exp_instancia.get_node("OmniLight3D")
+		luz.light_energy = 20.0
+		luz.omni_range = 50.0
+	
+	var camara = get_viewport().get_camera_3d()
+	if camara and exp_instancia.has_method("vibrar_camara"):
+		exp_instancia.intensidad_sacudida = 2.0 
+		exp_instancia.duracion_sacudida = 1.0
+		
+	print("¡COLISIÓN PLANETARIA DETECTADA!")
+	
+func _tamaño_aleatorio():
+	var valor_escala = randf_range(escala_minima, escala_maxima)
+	$planeta.scale = Vector3.ONE * valor_escala
+	$CollisionShape3D.scale = Vector3.ONE * valor_escala
+	$Area3D.scale = Vector3.ONE * valor_escala
+	
+func _duplicar_material():
+	var nodo_malla = $planeta 
+	var existente = nodo_malla.get_active_material(0)
+	var nuevo_material: StandardMaterial3D
+	
+	if existente is StandardMaterial3D:
+		nuevo_material = existente.duplicate()
 	else:
-		# Crear uno nuevo si no existe
-		new_mat = StandardMaterial3D.new()
+		nuevo_material = StandardMaterial3D.new()
 	
-	# Asignar el material duplicado a este planeta
-	set_surface_override_material(0, new_mat)
+	nodo_malla.set_surface_override_material(0, nuevo_material)
 	
-func _set_random_texture():
-	if PLANET_TEXTURES.is_empty():
+func _texturas_aleatorias():
+	if TEXTURAS_PLANETA.is_empty():
 		return
 	
-	var path = PLANET_TEXTURES[randi() % PLANET_TEXTURES.size()]
-	var tex: Texture2D = load(path)
-	if tex == null:
-		push_warning("No se pudo cargar la textura: " + path)
-		return
+	var ruta = TEXTURAS_PLANETA[randi() % TEXTURAS_PLANETA.size()]
+	var textura: Texture2D = load(ruta)
 	
-	var mat: StandardMaterial3D
-	var existing = get_active_material(0)
-	if existing is StandardMaterial3D:
-		mat = existing
-	else:
-		mat = StandardMaterial3D.new()
-		set_surface_override_material(0, mat)
+	var nodo_malla = $planeta
+	var material = nodo_malla.get_active_material(0)
 	
-	mat.albedo_texture = tex
-	# Opcional: ajustar color base a blanco para no teñir la textura
-	mat.albedo_color = Color(1, 1, 1)
+	if not material is StandardMaterial3D:
+		material = StandardMaterial3D.new()
+		nodo_malla.set_surface_override_material(0, material)
+	
+	material.albedo_texture = textura
+	material.albedo_color = Color(1, 1, 1)
 
 func _process(delta):
-	# Rotación sobre su propio eje
-	rotate_y(-rotation_speed * delta)
+	$planeta.rotate_y(-velocidad_rotacion * delta)
 
-	# Órbita alrededor del sol
-	current_orbital_angle += orbital_speed * delta
-	var new_x = sun_position.x + orbital_radius * cos(current_orbital_angle)
-	var new_z = sun_position.z + orbital_radius * sin(current_orbital_angle)
-	global_position = Vector3(new_x, global_position.y, new_z)
+	angulo_orbital_actual += velocidad_orbital * delta
+	var nuevo_x = posicion_sol.x + radio_orbital * cos(angulo_orbital_actual)
+	var nuevo_z = posicion_sol.z + radio_orbital * sin(angulo_orbital_actual)
+	global_position = Vector3(nuevo_x, global_position.y, nuevo_z)
 
-func set_orbital_speed(speed: float):
-	orbital_speed = speed
+func set_orbital_speed(velocidad: float):
+	velocidad_orbital = velocidad
 
-
-func change_texture():
-	var mat = get_active_material(0)
-	if mat is StandardMaterial3D:
-		# Cambiar a un color aleatorio
-		mat.albedo_color = Color(randf(), randf(), randf())
-	else:
-		# Crear un nuevo material si no existe
-		var new_mat = StandardMaterial3D.new()
-		new_mat.albedo_color = Color(randf(), randf(), randf())
-		set_surface_override_material(0, new_mat)
+func _generar_lunas():
+	var numero_lunas = randi_range(1, 3)
+	var escala_base_planeta = $planeta.scale.x 
+	
+	for i in numero_lunas:
+		var nueva_luna = LUNA_SCENE.instantiate()
+		add_child(nueva_luna) 
+		
+		nueva_luna.scale = Vector3.ONE * randf_range(0.1, 0.2)
+		
+		var distancia = (escala_base_planeta * 1.5) + randf_range(1.0, 2.0)
+		var angulo_inicio = randf() * TAU
+		
+		nueva_luna.position = Vector3(cos(angulo_inicio) * distancia, 0, sin(angulo_inicio) * distancia)

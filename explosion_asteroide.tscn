@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://or77wvnsryx1"]
+
+[ext_resource type="Script" uid="uid://bfca42nxppn38" path="res://explosion_asteroide.gd" id="1_wx4x4"]
+[ext_resource type="AudioStream" uid="uid://e5sq8hepo7uk" path="res://sonido/explosion.mp3" id="2_ainy2"]
+
+[sub_resource type="Curve" id="Curve_ainy2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ainy2"]
+curve = SubResource("Curve_ainy2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_laris"]
+direction = Vector3(1, 1, 0)
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_ainy2")
+collision_use_scale = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wx4x4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_111hf"]
+next_pass = SubResource("ParticleProcessMaterial_wx4x4")
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.27450982, 0, 1)
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv2_scale = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qiw3w"]
+material = SubResource("StandardMaterial3D_111hf")
+
+[node name="Explosion" type="Node3D"]
+script = ExtResource("1_wx4x4")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+amount = 10
+sub_emitter = NodePath(".")
+lifetime = 2.0
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_laris")
+draw_pass_1 = SubResource("SphereMesh_qiw3w")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_ainy2")
+volume_db = 5.0
+unit_size = 20.0
+max_db = 6.0
+autoplay = true
+emission_angle_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(1, 0, 0, 1)

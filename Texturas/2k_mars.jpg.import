@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wr5mp7gu2nf1"
-path="res://.godot/imported/8k_jupiter.jpg-ca36e3dc7a7cafdb0e92099dabb41871.ctex"
+uid="uid://c7nvxn1kg15sl"
+path="res://.godot/imported/2k_mars.jpg-a659f0f0a369b34a6ba12847669f4172.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Texturas/8k_jupiter.jpg"
-dest_files=["res://.godot/imported/8k_jupiter.jpg-ca36e3dc7a7cafdb0e92099dabb41871.ctex"]
+source_file="res://Texturas/2k_mars.jpg"
+dest_files=["res://.godot/imported/2k_mars.jpg-a659f0f0a369b34a6ba12847669f4172.ctex"]
 
 [params]
 
